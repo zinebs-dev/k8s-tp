@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oom-test
+spec:
+  restartPolicy: Never
+  containers:
+  - name: eat
+    image: ensah/api:1.0
+    imagePullPolicy: IfNotPresent
+    command: ["python", "-c", "x=[b'a'*(10*1024*1024) for _ in range(100)]"]
+    resources:
+      requests: { cpu: 50m, memory: 32Mi }
+      limits: { cpu: 200m, memory: 64Mi }
